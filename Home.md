@@ -1,0 +1,13 @@
+This code defines a custom extension method for the Shouldly library, which is a library for writing more readable and expressive unit tests in C#.
+
+The extension method is called ShouldBeEquivalentTo and is used to compare two objects of the same type for equality. It takes two parameters of the same generic type T, representing the two objects being compared, and an optional array of Expression<Func<T, object>> representing the properties to include in the comparison. The method also takes an optional string parameter for a custom error message to be displayed if the objects are not equivalent.
+
+The first step of the method is to retrieve the properties of the two objects. If the includeProperties parameter is not empty, the method calls a helper method GetProperties to retrieve the specified properties of both objects. If includeProperties is empty, the method retrieves all properties of both objects using reflection.
+
+The method then checks if both objects have at least one property in common. If not, it throws a ShouldAssertException with a default or custom error message. If they have properties in common, but the number of properties is different between the two objects, the method also throws a ShouldAssertException with a default or custom error message.
+
+Next, the method iterates through each property of the first object and checks if the second object has a property with the same name. If not, it throws a ShouldAssertException with a default or custom error message. If the second object has the same property name, the method retrieves the value of the property for both objects using reflection. If the values are not equal, the method throws a ShouldAssertException with a default or custom error message.
+
+The method also includes an overload that takes an additional parameter, IEnumerable<T> objects, representing a collection of objects of the same type as the first object being compared. This overload iterates through each object in the collection and calls the first overload to compare each object to the first object.
+
+The code also includes a helper method GetProperties, which takes an object of type T and a collection of Expression<Func<T, object>> representing the properties to include in the comparison. The method uses a switch statement to handle the two types of expressions that can be used to represent properties in the includeProperties parameter: UnaryExpression and MemberExpression. For each expression, the method extracts the name of the property and uses reflection to retrieve the PropertyInfo object representing the property. The method returns a list of PropertyInfo objects.
